@@ -4,6 +4,7 @@ Sources of queries are typically logs of triple stores or web servers in general
 Analyzation involves extracting the basic graph patterns, used features such as functions and operators, and statistics of these features.
 Benchmarking evaluates queries by executing them against a given SPARQL endpoint thereby measuring performance and result set characteristics.
 
+* [Probing Logs](Probing-Logs) for their format
 * [RDFization](RDFization) of query logs
 * [Benchmarking](Benchmarking) documents how to create and run benchmarks
 * [Named Graph Streams](Named-Graph-Streams) explains the design choices for using named graphs instead of vanilla tripes
