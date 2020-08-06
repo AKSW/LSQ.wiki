@@ -13,5 +13,6 @@ Benchmarking evaluates queries by executing them against a given SPARQL endpoint
 
 ## Understanding LSQ
 
+* [Data Model][Data-Model] of LSQ for capturing SPARQL queries, their constituents and benchmark executions
 * [Named Graph Streams](Named-Graph-Streams) explains the design choices for using named graphs instead of vanilla triples
 * [Skolemization](Skolemization) explains the procedure employed by LSQ for crafting IRIs based on a model full of blank nodes.
