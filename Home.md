@@ -4,8 +4,11 @@ Sources of queries are typically logs of triple stores or web servers in general
 Analyzation involves extracting the basic graph patterns, used features such as functions and operators, and statistics of these features.
 Benchmarking evaluates queries by executing them against a given SPARQL endpoint thereby measuring performance and result set characteristics.
 
+## Installation
 
-## Using LSQ
+* [Setup](Setup) of the LSQ Framework
+
+## Using the LSQ Command Line Tool
 
 * [Probing Logs](Probing-Logs) for their format
 * [RDFization](RDFization) of query logs
