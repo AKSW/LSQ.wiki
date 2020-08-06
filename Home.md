@@ -6,5 +6,5 @@ Benchmarking evaluates queries by executing them against a given SPARQL endpoint
 
 * [RDFization](RDFization) of query logs
 * [Benchmarking](Benchmarking) documents how to create and run benchmarks
-* [Named Graph Streams](NamedGraphStreams) explains the design choices for using named graphs instead of vanilla tripes
+* [Named Graph Streams](Named-Graph-Streams) explains the design choices for using named graphs instead of vanilla tripes
 * [Skolemization](Skolemization) explains the procedure employed by LSQ for crafting IRIs based on a model full of blank nodes
