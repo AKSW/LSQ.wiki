@@ -5,3 +5,6 @@ Analyzation involves extracting the basic graph patterns, used features such as 
 Benchmarking evaluates queries by executing them against a given SPARQL endpoint thereby measuring performance and result set characteristics.
 
 * [RDFization](RDFization) of query logs
+* [Named Graph Streams] explains the design choices for using named graphs instead of vanilla tripes
+
+* [Skolemization] explains the procedure employed by LSQ for crafting IRIs based on a model full of blank nodes
