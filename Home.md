@@ -1,1 +1,7 @@
-Welcome to the LSQ wiki!
+LSQ is a framework for extracting, analyzing and benchmarking SPARQL queries.
+
+Sources of queries are typically logs of triple stores or web servers in general.
+Analyzation involves extracting the basic graph patterns, used features such as functions and operators, and statistics of these features.
+Benchmarking evaluates queries by executing them against a given SPARQL endpoint thereby measuring performance and result set characteristics.
+
+* [RDFization](RDFization] of query logs
