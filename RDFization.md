@@ -1,1 +1,68 @@
+# RDFization
+RDFization of query logs with LSQ yields **query-centric** semantic records.
+Query-centric means, that every mention of a query is linked to information in the log.
+Log files are typically 'request-centric', i.e. each line corresponds to a certain request.
+
+For each IRI of a query there are named graphs with the same IRI that group all triples related to a query together.
+This approach allows for easy merging of all named graphs with the same IRI in order to provide more comprehensive information about a query.
+The ID assignment (skolemization) procedure of LSQ is aimed at yielding consistent local IDs (based on hashing appropriate parts of the RDF graph) from which global IRIs are derived.
+
+The RDFization procedure turns every log record into a query-centric representation thereof.
+LSQ has built in support for sorting and subsequently merging named graphs.
+
+## Data Example
+
+For example, give a file `example.log` with content
+```
+x.x.x.x - - [16/May/2014:00:30:13 +0100] "GET /sparql?query=DESCRIBE+%3Chttp%3A%2F%2Fdata.semanticweb.org%2Fconference%2Fekaw%2F2012%2Fpaper%2Fdemos%2F8%3E HTTP/1.0" 200 3456 "-" "-"
+```
+➜  lsq rdfize --endpoint http://www.example.org/sparql 
+
+```
+<http://lsq.aksw.org/q-bd9db20673d74c226f82e5bd26108fab2f2ccd3d97af4fac0cf694420a32dea6> {
+    <http://lsq.aksw.org/re-www.example.org-sparql_2014-05-15T23:30:13Z>
+            <http://lsq.aksw.org/vocab#endpoint>
+                    <http://www.example.org/sparql> ;
+            <http://lsq.aksw.org/vocab#headers>
+                    [ <http://example.org/header#Referer>
+                              "-" ;
+                      <http://example.org/header#User-agent>
+                              "-"
+                    ] ;
+            <http://lsq.aksw.org/vocab#hostHash>
+                    "2f17cd84e3776f903d6b2b6192e7987d98cf7e6a9ebc9b4e73d230383ed5588a" ;
+            <http://lsq.aksw.org/vocab#logRecord>
+                    "140.203.154.206 - - [16/May/2014:00:30:13 +0100] \"GET /sparql?query=DESCRIBE+%3Chttp%3A%2F%2Fdata.semanticweb.org%2Fconference%2Fekaw%2F2012%2Fpaper%2Fdemos%2F8%3E HTTP/1.0\" 200 3456 \"-\" \"-\"" ;
+            <http://lsq.aksw.org/vocab#numResponseBytes>
+                    "3456"^^<http://www.w3.org/2001/XMLSchema#int> ;
+            <http://lsq.aksw.org/vocab#protocol>
+                    "HTTP/1.0" ;
+            <http://lsq.aksw.org/vocab#query>
+                    "DESCRIBE <http://data.semanticweb.org/conference/ekaw/2012/paper/demos/8>" ;
+            <http://lsq.aksw.org/vocab#sequenceId>
+                    "4"^^<http://www.w3.org/2001/XMLSchema#long> ;
+            <http://lsq.aksw.org/vocab#statusCode>
+                    "200"^^<http://www.w3.org/2001/XMLSchema#int> ;
+            <http://lsq.aksw.org/vocab#uri>
+                    "/sparql?query=DESCRIBE+%3Chttp%3A%2F%2Fdata.semanticweb.org%2Fconference%2Fekaw%2F2012%2Fpaper%2Fdemos%2F8%3E" ;
+            <http://lsq.aksw.org/vocab#user>
+                    "-" ;
+            <http://lsq.aksw.org/vocab#verb>
+                    "GET" ;
+            <http://www.w3.org/ns/prov#atTime>
+                    "2014-05-15T23:30:13Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+    
+    <http://lsq.aksw.org/q-bd9db20673d74c226f82e5bd26108fab2f2ccd3d97af4fac0cf694420a32dea6>
+            <http://lsq.aksw.org/vocab#hasRemoteExec>
+                    <http://lsq.aksw.org/re-www.example.org-sparql_2014-05-15T23:30:13Z> ;
+            <http://lsq.aksw.org/vocab#hash>
+                    "bd9db20673d74c226f82e5bd26108fab2f2ccd3d97af4fac0cf694420a32dea6" ;
+            <http://lsq.aksw.org/vocab#text>
+                    "DESCRIBE <http://data.semanticweb.org/conference/ekaw/2012/paper/demos/8>\n" .
+}
+
+```
+
+## Fine-Tuning
+
 ```lsq rdfize file```
