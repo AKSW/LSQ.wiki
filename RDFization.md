@@ -32,7 +32,7 @@ x.x.x.x - - [16/May/2014:00:30:13 +0100] "GET /sparql?query=DESCRIBE+%3Chttp%3A%
             <http://lsq.aksw.org/vocab#hostHash>
                     "2f17cd84e3776f903d6b2b6192e7987d98cf7e6a9ebc9b4e73d230383ed5588a" ;
             <http://lsq.aksw.org/vocab#logRecord>
-                    "140.203.154.206 - - [16/May/2014:00:30:13 +0100] \"GET /sparql?query=DESCRIBE+%3Chttp%3A%2F%2Fdata.semanticweb.org%2Fconference%2Fekaw%2F2012%2Fpaper%2Fdemos%2F8%3E HTTP/1.0\" 200 3456 \"-\" \"-\"" ;
+                    "x.x.x.x - - [16/May/2014:00:30:13 +0100] \"GET /sparql?query=DESCRIBE+%3Chttp%3A%2F%2Fdata.semanticweb.org%2Fconference%2Fekaw%2F2012%2Fpaper%2Fdemos%2F8%3E HTTP/1.0\" 200 3456 \"-\" \"-\"" ;
             <http://lsq.aksw.org/vocab#numResponseBytes>
                     "3456"^^<http://www.w3.org/2001/XMLSchema#int> ;
             <http://lsq.aksw.org/vocab#protocol>
