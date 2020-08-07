@@ -1,6 +1,6 @@
 # RDFization
 RDFization of query logs with LSQ yields **query-centric** semantic records.
-Query-centric means, that every mention of a query is linked to information in the log.
+Query-centric means, that every mention of a query is linked to information such as the request.
 Log files are usually 'request-centric', i.e. each log record (typically stored in a line) corresponds to a certain request.
 
 For each IRI of a query there are named graphs with the same IRI that group all triples related to a query together.
@@ -10,7 +10,14 @@ The ID assignment (skolemization) procedure of LSQ is aimed at yielding consiste
 The RDFization procedure turns every log record into a query-centric representation thereof.
 LSQ has built in support for sorting and subsequently merging named graphs.
 
+The identity of a request record is determined by two attributes: The **timestamp** at which the request was made and the **URL to the service** it was made. The service URL is usually not part of the log files and must therefore be provided as input to the RDFization procedure.
+
+Note that service URL and timestamp indirectly refer to the the dataset the requests made made to. In practice, concrete identifiers for the exact set of triples that make up an RDF dataset are not (yet) commonly used. However, our chosen approach enables one to easily perform a post processing step to infer dataset identifiers where appropriate.
+
+
 ## Data Example
+This example demonstrates simple RDFization of a log file. As mentioned in the previous section, the service URL and the timestamp are used to craft IRIs which indirectly describe the dataset the requests were executed on.
+
 
 For example, give a file `example.log` with content
 ```
