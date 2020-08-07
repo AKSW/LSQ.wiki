@@ -1,7 +1,7 @@
 # RDFization
 RDFization of query logs with LSQ yields **query-centric** semantic records.
 Query-centric means, that every mention of a query is linked to information in the log.
-Log files are typically 'request-centric', i.e. each line corresponds to a certain request.
+Log files are usually 'request-centric', i.e. each log record (typically stored in a line) corresponds to a certain request.
 
 For each IRI of a query there are named graphs with the same IRI that group all triples related to a query together.
 This approach allows for easy merging of all named graphs with the same IRI in order to provide more comprehensive information about a query.
