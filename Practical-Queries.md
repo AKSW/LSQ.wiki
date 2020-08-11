@@ -1,3 +1,52 @@
+### Pratical Queries For Working With LSQ
+
+The following result sets of SPARQL queries are based on the LSQ output of this query:
+```sparql
+PREFIX swc:  <http://data.semanticweb.org/ns/swc/ontology#>
+SELECT * {
+  ?obj a swc:SessionEvent ;
+  ?prop  ?target
+}
+```
+
+### Querying The Static Structure
+
+
+```sparql
+PREFIX lsq: <http://lsq.aksw.org/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?bgpLabel ?bgpNodeLabel ?subBgpLabel ?subTpLabel {
+  ?query lsq:hasStructuralFeatures ?sf .
+
+  ?sf         lsq:hasBgp     ?bgp .
+  ?bgp        lsq:hasBgpNode ?bgpNode .
+  ?bgpNode    lsq:hasSubBgp  ?subBgp .
+  ?subBgp     lsq:hasTpInBgp ?subTpInBgp .
+  ?subTpInBgp lsq:hasTp      ?subTp .
+
+  ?bgp     rdfs:label ?bgpLabel .
+  ?bgpNode rdfs:label ?bgpNodeLabel .
+  ?subBgp  rdfs:label ?subBgpLabel .
+  ?subTp   rdfs:label ?subTpLabel .
+
+} ORDER BY ?bgpLabel ?bgpNodeLabel ?subBgpLabel ?subTpLabel
+
+```
+
+```
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| bgpLabel                                                                                          | bgpNodeLabel | subBgpLabel                                                                                       | subTpLabel                                                                                                          |
+==============================================================================================================================================================================================================================================================================================================================================
+| "?obj  a      <http://data.semanticweb.org/ns/swc/ontology#SessionEvent> ;\n      ?prop  ?target" | "?obj"       | "?obj  a      <http://data.semanticweb.org/ns/swc/ontology#SessionEvent> ;\n      ?prop  ?target" | "?obj <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.semanticweb.org/ns/swc/ontology#SessionEvent>" |
+| "?obj  a      <http://data.semanticweb.org/ns/swc/ontology#SessionEvent> ;\n      ?prop  ?target" | "?obj"       | "?obj  a      <http://data.semanticweb.org/ns/swc/ontology#SessionEvent> ;\n      ?prop  ?target" | "?obj ?prop ?target"                                                                                                |
+| "?obj  a      <http://data.semanticweb.org/ns/swc/ontology#SessionEvent> ;\n      ?prop  ?target" | "?prop"      | "?obj  ?prop  ?target"                                                                            | "?obj ?prop ?target"                                                                                                |
+| "?obj  a      <http://data.semanticweb.org/ns/swc/ontology#SessionEvent> ;\n      ?prop  ?target" | "?target"    | "?obj  ?prop  ?target"                                                                            | "?obj ?prop ?target"                                                                                                |
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+```
+
 
 ### For each bgp show the join vertices and the selectivity results
 ```sparql
