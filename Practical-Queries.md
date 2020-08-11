@@ -48,7 +48,10 @@ SELECT ?bgpLabel ?bgpNodeLabel ?subBgpLabel ?subTpLabel {
 ```
 
 
-### For each bgp show the join vertices and the selectivity results
+### Querying Over Executions
+The following elements of SPARQL queries are evaluated in benchmark runs which yields statistical observations of the elements.
+The affected elements are: bgp, tpInBgp, tp and bgpNode.
+
 ```sparql
 PREFIX lsq: <http://lsq.aksw.org/vocab#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
