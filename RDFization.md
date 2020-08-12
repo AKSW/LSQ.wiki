@@ -10,7 +10,7 @@ The ID assignment (skolemization) procedure of LSQ is aimed at yielding consiste
 The RDFization procedure turns every log record into a query-centric representation thereof.
 LSQ *by default* applies sorting and subsequently merging named graphs.
 
-> :warning: **If you are using large log files the sorting phase will take a long time. Output will only be generated when the sorting is complete.**
+> :warning: **Large log files will take long to sort. No output will be written unless sorting completes. Use `--no-merge` to prevent sorting and get immediate output**
 
 The identity of a request record is determined by two attributes: The **timestamp** at which the request was made and the **URL to the service** it was made. The service URL is usually not part of the log files and must therefore be provided as input to the RDFization procedure.
 
