@@ -1,3 +1,7 @@
+Topics
+* [RDFization](#RDFization)
+* [Fine Tuning](#Fine-Tuning)
+
 # RDFization
 RDFization of query logs with LSQ yields **query-centric** semantic records.
 Query-centric means, that every mention of a query is linked to information such as the request.
