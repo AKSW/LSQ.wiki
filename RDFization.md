@@ -76,6 +76,19 @@ x.x.x.x - - [16/May/2014:00:30:13 +0100] "GET /sparql?query=DESCRIBE+%3Chttp%3A%
 
 ## Fine-Tuning
 
+* Typically a full RDFization of the input log records is not needed.
+  The `--slim` reduces the amount of information for log records. The (relative) request URI is retained for future reference but fields like the HTTP verb (POST/GET) are discarded.
+```
+    <http://lsq.aksw.org/re-www.example.org-sparql_2014-05-15T23:30:13Z>
+            <http://lsq.aksw.org/vocab#endpoint>
+                    <http://www.example.org/sparql> ;
+            <http://lsq.aksw.org/vocab#hostHash>
+                    "2f17cd84e3776f903d6b2b6192e7987d98cf7e6a9ebc9b4e73d230383ed5588a" ;
+            <http://lsq.aksw.org/vocab#uri>
+                    "/sparql?query=DESCRIBE+%3Chttp%3A%2F%2Fdata.semanticweb.org%2Fconference%2Fekaw%2F2012%2Fpaper%2Fdemos%2F8%3E" ;
+            <http://www.w3.org/ns/prov#atTime>
+                    "2014-05-15T23:30:13Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
 
-```lsq rdfize file```
-
+    <http://lsq.aksw.org/q-bd9db20673d74c226f82e5bd26108fab2f2ccd3d97af4fac0cf694420a32dea6>
+            # ... same as above
+```
