@@ -15,6 +15,7 @@ various Web servers log formats.
 * Improved hashing to reduce chance of collisions (w.r.t. to prior version)
 
 Best regards,
+
 Claus Stadler and Mohammed Saleem
 
 On behalf of
