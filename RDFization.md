@@ -8,7 +8,7 @@ This approach allows for easy merging of all named graphs with the same IRI in o
 The ID assignment (skolemization) procedure of LSQ is aimed at yielding consistent local IDs (based on hashing appropriate parts of the RDF graph) from which global IRIs are derived.
 
 The RDFization procedure turns every log record into a *named graph* with query-centric representation thereof.
-** LSQ by default sorts the named graphs** such that all quads of log records related to the same query are consecutive in the output.
+**LSQ by default sorts the named graphs** such that all quads of log records related to the same query are consecutive in the output.
 
 > :warning: **Large log files will take long to sort. No output will be written unless sorting completes. Use `--no-merge` to prevent sorting and get immediate output**
 
