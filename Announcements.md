@@ -15,6 +15,8 @@ various Web servers log formats.
 * Greatly improved documentation (https://github.com/AKSW/LSQ/wiki/)
 * Improved hashing to reduce chance of collisions (w.r.t. to prior version)
 
+Comments, suggestions and (constructive) criticism is always welcome :)
+
 Best regards,
 
 Mohammed Saleem and Claus Stadler
