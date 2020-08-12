@@ -1,6 +1,7 @@
 Topics
-* [RDFization](#RDFization)
-* [Fine Tuning](#Fine-Tuning)
+* [RDFization](#rdfization)
+* [Fine Tuning](#fine-tuning)
+* [Controlling Sorting](#controlling-sorting)
 
 # RDFization
 RDFization of query logs with LSQ yields **query-centric** semantic records.
@@ -104,3 +105,25 @@ x.x.x.x - - [16/May/2014:00:30:13 +0100] "GET /sparql?query=DESCRIBE+%3Chttp%3A%
     <http://lsq.aksw.org/q-bd9db20673d74c226f82e5bd26108fab2f2ccd3d97af4fac0cf694420a32dea6>
             # ... same as above
 ```
+
+## Controlling Sorting
+For sorting LSQ relies on the "named graph stream" code from the [Sparql-Integerate](https://github.com/QROWD/SparqlIntegrate) project.
+It features a sort operator that delegates to the UNIX `/usr/bin/sort` command.
+`lsq rdfize` provides the following options:
+```
+-S, --buffer-size=<bufferSize> e.g. 4G or 1024M
+-T, --temporary-directory=<dir> defaults to /tmp
+```
+
+For more features we recommend to install the sparql-integrate which features the ngs (named graph stream) command.
+
+
+
+### Sorting with NGS
+A previously RDFized LSQ query log created using --no-merge can be sorted and merged anytime using.
+Merge means that two separate sets of consecutive quads (appearing anywhere in the file) with the same name will be merged into a single set after sorting caused those sets to be become consecutive.
+
+```
+ngs sort --merge non-sorted-rdfized-lsq-log.trig
+```
+
