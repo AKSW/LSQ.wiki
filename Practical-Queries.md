@@ -1,5 +1,10 @@
 ### Pratical Queries For Working With LSQ
 
+
+For reference, here is a depicition of the [LSQ data model](Data-Model)
+![Depiction of the LSQ2 Data Model](https://github.com/AKSW/LSQ/blob/develop/lsq-docs/lsq2-datamodel.svg)
+
+
 The following result sets of SPARQL queries are based on the LSQ output of this query:
 ```sparql
 PREFIX swc:  <http://data.semanticweb.org/ns/swc/ontology#>
