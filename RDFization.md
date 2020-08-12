@@ -27,7 +27,10 @@ For example, give a file `example.log` with content
 ```
 x.x.x.x - - [16/May/2014:00:30:13 +0100] "GET /sparql?query=DESCRIBE+%3Chttp%3A%2F%2Fdata.semanticweb.org%2Fconference%2Fekaw%2F2012%2Fpaper%2Fdemos%2F8%3E HTTP/1.0" 200 3456 "-" "-"
 ```
+
+```
 ➜  lsq rdfize --endpoint http://www.example.org/sparql example.log
+```
 
 ```
 <http://lsq.aksw.org/q-bd9db20673d74c226f82e5bd26108fab2f2ccd3d97af4fac0cf694420a32dea6> {
@@ -78,6 +81,11 @@ x.x.x.x - - [16/May/2014:00:30:13 +0100] "GET /sparql?query=DESCRIBE+%3Chttp%3A%
 
 * Typically a full RDFization of the input log records is not needed.
   The `--slim` reduces the amount of information for log records. The (relative) request URI is retained for future reference but fields like the HTTP verb (POST/GET) are discarded.
+
+```
+➜  lsq rdfize --slim --endpoint http://www.example.org/sparql example.log
+```
+
 ```
     <http://lsq.aksw.org/re-www.example.org-sparql_2014-05-15T23:30:13Z>
             <http://lsq.aksw.org/vocab#endpoint>
