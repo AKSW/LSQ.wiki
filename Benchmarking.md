@@ -5,9 +5,6 @@ Setting up a benchmark involves three steps:
 * Creating a benchmark execution from a configuration
 * Actually running the execution
 
-> :warning: **You should NOT change a configuration once you executed a run from it. Conversely: All runs created from a specific configuration should use the same parameters in order to facilitate comparability.**
-
-
 # Creating a benchmark configuration
 This step requires a SPARQL endpoint with a benchmark dataset to be accessible.
 The essential arguments are the **URL to the endpoint** and a **label for the dataset** hosted in the endpoint.
@@ -24,7 +21,9 @@ lsq benchmark create --endpoint http://localhost:8890/sparql --dataset mydataset
 # lsq benchmark create -e http://localhost:8890/sparql -d mydataset -o
 
 ```
-The result of the invocation is a turtle document:
+The result of the invocation is a turtle document with several paramaters which can now be adjusted:
+
+> :warning: **You should NEVER change a configuration once you executed a run from it. Conversely: All runs created from a specific configuration should use the same parameters in order to facilitate comparability.**
 
 ```turtle
 @prefix dct:   <http://purl.org/dc/terms/> .
