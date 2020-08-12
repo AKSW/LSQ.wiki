@@ -120,10 +120,10 @@ For more features we recommend to install the sparql-integrate which features th
 
 
 ### Sorting with NGS
-A previously RDFized LSQ query log created using --no-merge can be sorted and merged anytime using.
-Merge means that two separate sets of consecutive quads (appearing anywhere in the file) with the same name will be merged into a single set after sorting caused those sets to be become consecutive.
-
+A previously RDFized LSQ query log created using --no-merge can be sorted and merged anytime using the ngs tool:
 ```
 ngs sort --merge non-sorted-rdfized-lsq-log.trig
 ```
+
+Merge means that two separate sets of consecutive quads (appearing anywhere in the file) with the same name will be merged into a single set after sorting caused those sets to be become consecutive.
 
