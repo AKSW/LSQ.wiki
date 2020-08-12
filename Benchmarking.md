@@ -5,6 +5,8 @@ Setting up a benchmark involves three steps:
 * Creating a benchmark execution from a configuration
 * Actually running the execution
 
+> :warning: **You should NOT change a configuration once you executed a run from it. Conversely: All runs created from a specific configuration should use the same parameters in order to facilitate comparability.**
+
 
 # Creating a benchmark configuration
 This step requires a SPARQL endpoint with a benchmark dataset to be accessible.
