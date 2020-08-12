@@ -16,7 +16,7 @@ Note that service URL and timestamp indirectly refer to the the dataset the requ
 
 
 ## Data Example
-This example demonstrates simple RDFization of a log file. As mentioned in the previous section, the service URL and the timestamp are used to craft IRIs which indirectly describe the dataset the requests were executed on.
+This example demonstrates simple RDFization of a log file. As mentioned in the previous section, the service URL and the timestamp (from the log entries) are used to craft IRIs which indirectly describe the dataset the requests were executed on.
 
 
 For example, give a file `example.log` with content
