@@ -17,7 +17,7 @@ various Web servers log formats.
 
 Best regards,
 
-Claus Stadler and Mohammed Saleem
+Mohammed Saleem and Claus Stadler
 
 On behalf of
 * Institute of Applied Informatics (InfAI)- http://infai.org/
