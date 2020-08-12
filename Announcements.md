@@ -12,6 +12,7 @@ various Web servers log formats.
 * Greatly improved LSQ data model (not compatible with the prior version)
 * Greatly simplified log RDFization
 * Greatly improved benchmarking process; added new configuration options to control scalability aspects query
+* Greatly improved documentation (https://github.com/AKSW/LSQ/wiki/)
 * Improved hashing to reduce chance of collisions (w.r.t. to prior version)
 
 Best regards,
