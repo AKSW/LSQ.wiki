@@ -16,7 +16,7 @@ The identity of a request record is determined by two attributes: The **timestam
 
 Note that service URL and timestamp indirectly refer to the the dataset the requests made made to. In practice, concrete identifiers for the exact set of triples that make up an RDF dataset are not (yet) commonly used. However, our chosen approach enables one to easily perform a post processing step to infer dataset identifiers where appropriate.
 
-> :warning: **For privacy, host names and IPs will be hashes with a fresh randomly generated salt on each invocation of LSQ. Use `--no-hash` to disable or `--salt` to provide a specific salt**
+> :warning: **For privacy, host names and IPs will be hashed with new randomly generated salt on each invocation of LSQ. Use `--no-hash` to disable or `--salt` to provide a specific salt**
 
 
 ## Data Example
