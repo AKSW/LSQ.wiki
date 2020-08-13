@@ -33,7 +33,7 @@ For example, give a file `example.log` with content
 x.x.x.x - - [16/May/2014:00:30:13 +0100] "GET /sparql?query=DESCRIBE+%3Chttp%3A%2F%2Fdata.semanticweb.org%2Fconference%2Fekaw%2F2012%2Fpaper%2Fdemos%2F8%3E HTTP/1.0" 200 3456 "-" "-"
 ```
 
-```
+```bash
 ➜  lsq rdfize --endpoint http://www.example.org/sparql example.log
 ```
 
@@ -82,7 +82,12 @@ x.x.x.x - - [16/May/2014:00:30:13 +0100] "GET /sparql?query=DESCRIBE+%3Chttp%3A%
 
 ```
 
-> :info: **This quad-based output (trig format in this example) allows you to easy build clean bash pipes using our ngs tool**
+> :wrench: **This quad-based output (trig format in this example) allows you to easy build clean bash pipes using our ngs tool:**
+
+```bash
+# Restrict lsq output to only the first 5 named graphs using ngs
+➜  lsq rdfize --endpoint http://www.example.org/sparql example.log | ngs head -n 5
+```
 
 
 ## Fine-Tuning
