@@ -13,7 +13,9 @@ LSQ first creates a model full of blank nodes and then uses a three phase proces
 
 * The identity of a [Bgp](https://github.com/AKSW/LSQ/blob/develop/lsq-core/src/main/java/org/aksw/simba/lsq/spinx/model/Bgp.java) is the set of its triples. Hence the method `getTps` is declared as
 ```java
-interface Bgp {
+interface Bgp
+   extends Resource
+{
     @HashId
     @Iri(LSQ.Strs.hasTp)
     List<LsqTriplePattern> getTriplePatterns();
