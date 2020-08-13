@@ -84,3 +84,6 @@ Map<RDFNode, String> renames = hashIdCxt.getStringMapping();
 // Get a mapping from the original resources to the renamed ones.
 Map<Resource, Resource> renameResources("http://www.example.org/", Map<RDFNode, String> renames);
 ```
+
+### Output
+See [Benchmarking](Benchmarking) for the complete output generated using this approach!
