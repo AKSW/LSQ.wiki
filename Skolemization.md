@@ -2,3 +2,79 @@
 
 LSQ first creates a model full of blank nodes and then uses a three phase process to eventually consistently remap them to IRIs.
 
+* Assignment of RDF nodes to HashIds. This is based on an annotated Java domain where methods are annotated with references to RDF properties and `@HashId`. HashIds are conceptually byte sequences which may include non-printable characters and are implemented using Guava [HashCode](https://guava.dev/releases/19.0/api/docs/com/google/common/hash/HashCode.html).
+* Derivation of StringIds. Whereas HashIds are generic structural IDs, StringIds are custom strings that may or may not include HashIds. By default, the StringId is composed of the components
+  * class name in lower camel case
+  * `-`
+  * base64url encoding of the hash id
+* Mapping StringIds to IRIs. Typically one just adds a IRI-prefix to the hash ids, leading to IRIs such as `http://www.example.org/someClass-abcdefg`.
+
+## Examples of Use in LSQ
+
+* The identity of a [Bgp](https://github.com/AKSW/LSQ/blob/develop/lsq-core/src/main/java/org/aksw/simba/lsq/spinx/model/Bgp.java) is the set of its triples. Hence the method `getTps` is declared as
+```java
+interface Bgp {
+    @HashId
+    @Iri(LSQ.Strs.hasTp)
+    List<LsqTriplePattern> getTriplePatterns();
+}
+```
+
+Note, that we used Lists instead of Sets to model triple patterns because triple pattern ordering may impact query execution performance on SPARQL engines. The [mapper-proxy](https://github.com/SmartDataAnalytics/jena-sparql-api/tree/master/jena-sparql-api-mapper-proxy) framework automatically yields a mutable `java.util.List` implementation that reads/writes to an appropriate [RDFList](https://jena.apache.org/documentation/javadoc/jena/org/apache/jena/rdf/model/RDFList.html).
+
+> :wrench: You thought rdf:List was a pain to use? It's not. The framework will take care of skolemizing the "invisible" entry nodes of the rdf:List based on the identity of the elements and that of the owning instance.
+
+* The identity of a "triple pattern in a bgp" - named [TpInBgp](https://github.com/AKSW/LSQ/blob/develop/lsq-core/src/main/java/org/aksw/simba/lsq/spinx/model/TpInBgp.java) - depends on a given Bgp and a Tp. The declaration thus looks like:
+
+```java
+    @HashId
+    @Iri(LSQ.Strs.hasBgp)
+    SpinBgp getBgp();
+    TpInBgp setBgp(Resource bgp);
+
+    @HashId
+    @Iri(LSQ.Strs.hasTp)
+    LsqTriplePattern getTriplePattern();
+    TpInBgp setTriplePattern(Resource tp);
+```
+
+* An LSQ query has a single corresponding `StructuralFeatures` resource. Its HashId is that of the query plus the class name.
+However, as for the StringId we just want to append a `-sf` suffix to the @StringId of the query:
+
+@ResourceView
+@HashId // <-- Inclcude the full class name in the ID
+public interface LsqStructuralFeatures
+    extends Resource, BgpInfo
+{
+    @Iri(LSQ.Strs.hasStructuralFeatures)
+    @Inverse
+    @HashId(excludeRdfProperty = true) // <-- Do not make LSQ.Strs.hasStructuralFeatures part of the ID
+    LsqQuery getQuery();
+
+
+    // Custom @StringId handler that sets the ID of structural features to that of the query with a `-sf` suffix.
+    @StringId
+    default String getStringId(HashIdCxt cxt) {
+        LsqQuery query = getQuery();
+        String queryId = cxt.getString(query) + "-sf";
+        return queryId;
+    }
+}
+
+
+```java
+// Given a start resource of an appropriately annotated class
+Bgp start = ModelFactory.createDefaultModel().createResource().as(Bgp.class);
+
+// Fill out the model (ID computation of course requires all relevant information to be present in the model)
+process(start)
+
+// ... the mapping of RDFNodes to HashCodes and Strings can be computed using ...
+HashIdCxt hashIdCxt = MapperProxyUtils.getHashId(start);
+
+// The mapping of RDFNodes to string IDs (not IRIs at this point) is obtained via
+Map<RDFNode, String> renames = hashIdCxt.getStringMapping();
+
+// Get a mapping from the original resources to the renamed ones.
+Map<Resource, Resource> renameResources("http://www.example.org/", Map<RDFNode, String> renames);
+```
