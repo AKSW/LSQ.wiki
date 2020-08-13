@@ -13,7 +13,7 @@ LSQ first creates a model full of blank nodes and then uses a three phase proces
 
 ## Examples of Use in LSQ
 
-* The identity of a [Bgp](https://github.com/AKSW/LSQ/blob/develop/lsq-core/src/main/java/org/aksw/simba/lsq/spinx/model/Bgp.java) is the set of its triples. Hence the method `getTps` is declared as
+* The identity of a [Bgp](https://github.com/AKSW/LSQ/blob/develop/lsq-core/src/main/java/org/aksw/simba/lsq/spinx/model/Bgp.java) is the set of its triples. Hence the method `getTriplePatterns` is declared as
 ```java
 interface Bgp
    extends Resource
