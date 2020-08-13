@@ -70,7 +70,7 @@ public interface LsqStructuralFeatures
 }
 ```
 
-
+### Computing the IDs and Renaming Blank Nodes
 ```java
 // Given a start resource of an appropriately annotated class
 Bgp start = ModelFactory.createDefaultModel().createResource().as(Bgp.class);
