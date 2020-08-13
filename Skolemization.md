@@ -75,8 +75,12 @@ Bgp start = ModelFactory.createDefaultModel().createResource().as(Bgp.class);
 // Fill out the model (ID computation of course requires all relevant information to be present in the model)
 process(start)
 
-// ... the mapping of RDFNodes to HashCodes and Strings can be computed using ...
+// The following line carries out computation for the *whole*
+// reachable RDF graph framework via the annotated Java interface / class:
+
+// vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 HashIdCxt hashIdCxt = MapperProxyUtils.getHashId(start);
+// ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 // The mapping of RDFNodes to string IDs (not IRIs at this point) is obtained via
 Map<RDFNode, String> renames = hashIdCxt.getStringMapping();
