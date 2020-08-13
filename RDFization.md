@@ -82,6 +82,9 @@ x.x.x.x - - [16/May/2014:00:30:13 +0100] "GET /sparql?query=DESCRIBE+%3Chttp%3A%
 
 ```
 
+> :info: **This quad-based output (trig format in this example) allows you to easy build clean bash pipes using our ngs tool**
+
+
 ## Fine-Tuning
 
 * Typically a full RDFization of the input log records is not needed.
