@@ -9,7 +9,7 @@ LSQ first creates a model full of blank nodes and then uses a three phase proces
   * class name in lower camel case
   * `-`
   * base64url encoding of the hash id
-* Mapping StringIds to IRIs. Typically one just adds a IRI-prefix to the hash ids, leading to IRIs such as `http://www.example.org/someClass-abcdefg`.
+* Mapping StringIds to IRIs. Typically one just adds a IRI-prefix to the StringIds, leading to IRIs such as `http://www.example.org/someClass-abcdefg`.
 
 ## Examples of Use in LSQ
 
