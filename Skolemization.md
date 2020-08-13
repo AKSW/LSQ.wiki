@@ -41,6 +41,7 @@ Note, that we used Lists instead of Sets to model triple patterns because triple
 * An LSQ query has a single corresponding `StructuralFeatures` resource. Its HashId is that of the query plus the class name.
 However, as for the StringId we just want to append a `-sf` suffix to the @StringId of the query:
 
+```java
 @ResourceView
 @HashId // <-- Inclcude the full class name in the ID
 public interface LsqStructuralFeatures
@@ -60,6 +61,7 @@ public interface LsqStructuralFeatures
         return queryId;
     }
 }
+```
 
 
 ```java
