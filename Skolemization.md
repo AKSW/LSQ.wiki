@@ -31,6 +31,8 @@ Note, that we used Lists instead of Sets to model triple patterns because triple
 * The identity of a "triple pattern in a bgp" - named [TpInBgp](https://github.com/AKSW/LSQ/blob/develop/lsq-core/src/main/java/org/aksw/simba/lsq/spinx/model/TpInBgp.java) - depends on a given Bgp and a Tp. The declaration thus looks like:
 
 ```java
+interface TpInBgp
+  extends Resource {
     @HashId
     @Iri(LSQ.Strs.hasBgp)
     SpinBgp getBgp();
@@ -40,6 +42,7 @@ Note, that we used Lists instead of Sets to model triple patterns because triple
     @Iri(LSQ.Strs.hasTp)
     LsqTriplePattern getTriplePattern();
     TpInBgp setTriplePattern(Resource tp);
+}
 ```
 
 * An LSQ query has a single corresponding `StructuralFeatures` resource. Its HashId is that of the query plus the class name.
