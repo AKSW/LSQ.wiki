@@ -1,5 +1,7 @@
 # Skolemization
 
+LSQ relies on the external framework [mapper-proxy](https://github.com/SmartDataAnalytics/jena-sparql-api/tree/master/jena-sparql-api-mapper-proxy) to generate structural hash IDs, local string IDs and eventually global IRIs. 
+
 LSQ first creates a model full of blank nodes and then uses a three phase process to eventually consistently remap them to IRIs.
 
 * Assignment of RDF nodes to HashIds. This is based on an annotated Java domain model where methods are annotated with references to RDF properties and `@HashId`. HashIds are conceptually byte sequences which may include non-printable characters and are implemented using Guava [HashCode](https://guava.dev/releases/19.0/api/docs/com/google/common/hash/HashCode.html).
