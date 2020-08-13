@@ -2,7 +2,7 @@
 
 LSQ first creates a model full of blank nodes and then uses a three phase process to eventually consistently remap them to IRIs.
 
-* Assignment of RDF nodes to HashIds. This is based on an annotated Java domain where methods are annotated with references to RDF properties and `@HashId`. HashIds are conceptually byte sequences which may include non-printable characters and are implemented using Guava [HashCode](https://guava.dev/releases/19.0/api/docs/com/google/common/hash/HashCode.html).
+* Assignment of RDF nodes to HashIds. This is based on an annotated Java domain model where methods are annotated with references to RDF properties and `@HashId`. HashIds are conceptually byte sequences which may include non-printable characters and are implemented using Guava [HashCode](https://guava.dev/releases/19.0/api/docs/com/google/common/hash/HashCode.html).
 * Derivation of StringIds. Whereas HashIds are generic structural IDs, StringIds are custom strings that may or may not include HashIds. By default, the StringId is composed of the components
   * class name in lower camel case
   * `-`
