@@ -60,6 +60,19 @@ lsqr:xc-mydataset_2020-08-12
 
 ```
 
+The next step is to prepare a benchmark run - this essentially just takes your config and associates it with a timestamp:
+
+```
+lsq benchmark prepare -c conf.ttl
+# Output is the path to the generated run file e.g. /home/foo/conf.run.ttl
+```
+
+
+The final step is to actually start the benchmark
+```
+lsq benchmark run -c conf.run.ttl log.trig foo/*.trig
+```
+
 ### Benchmark output
 
 ```trig
