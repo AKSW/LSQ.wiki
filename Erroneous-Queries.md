@@ -1,4 +1,4 @@
-This is a collection of queries with various errors. It is useful for further improvement of the test suite.
+This is a collection of queries with various errors. It is useful for further improvement of the test suite and LSQ2 as a whole.
 
 :warning: LSQ2 confusingly yields 'internal error; continuing anyway' for the following type of error:
 ```sparql
