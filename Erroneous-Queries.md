@@ -1,5 +1,6 @@
-This is a collection of queries that with various errors for further improvement of the test suite.
+This is a collection of queries with various errors. It is useful for further improvement of the test suite.
 
+:warning: LSQ2 confusingly yields 'internal error; continuing anyway' for the following type of error:
 ```sparql
 SELECT DISTINCT ?var1  ?var1Label  ?var2 (  SAMPLE ( ?var3  ) AS  ?var3  ) ?var4 
 WHERE {
