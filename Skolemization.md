@@ -2,7 +2,8 @@
 
 LSQ relies on the external framework [mapper-proxy](https://github.com/SmartDataAnalytics/jena-sparql-api/tree/master/jena-sparql-api-mapper-proxy) to generate structural hash IDs, local string IDs and eventually global IRIs. 
 
-LSQ first creates a model full of blank nodes and then uses a three phase process in order to consistently remap them to IRIs.
+LSQ first creates a model full of blank nodes. However, this initial model may contain many redundant structures, for example when the same triple pattern from two different basic graph patterns is converted to RDF.
+LSQ uses a three phase process in order to consistently remap structures to IRIs based on a structural hashing in order to eleminate redundancy.
 The process is deterministic - the same information with the same identitifying attributes yields the same local IDs - but in order to craft IRIs an authority is needed - adding your own can be easily accomplished.
 These phases are:
 
