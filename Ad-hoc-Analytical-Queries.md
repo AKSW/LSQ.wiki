@@ -11,6 +11,6 @@ sbs map -o tsv -s 'SELECT ?qec (SUM(?qc_contrib) AS ?qc) {} GROUP BY ?qec ORDER 
 * User agent to number of queries
 ```bash
 ngs head -n 1000 bench-genage-lsq2.trig.bz2 |\
-ngs map -s 'PREFIX lsq: <http://lsq.aksw.org/vocab#> SELECT ?agent (1 AS ?qc_contrib) { ?s lsq:hasRemoteExec [ lsq:headers [ <http://example.org/header#User-agent> ?agent ] ] }' |\
+ngs map -s 'PREFIX lsq: <http://lsq.aksw.org/vocab#> SELECT ?agent (1 AS ?qc_contrib) { ?s lsq:hasRemoteExec ?re . OPTIONAL { ?re lsq:headers [ <http://example.org/header#User-agent> ?agent ] } }' |\
 sbs map -o tsv -s 'SELECT ?agent (SUM(?qc_contrib) AS ?qc) {} GROUP BY ?agent ORDER BY ?qec'
 ```
