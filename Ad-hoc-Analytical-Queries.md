@@ -1,5 +1,6 @@
 
 * Number of query executions observed for number of unique queries
+
 "The observation of 10 query executions has been made for 5 unique queries"
 
 ```bash
