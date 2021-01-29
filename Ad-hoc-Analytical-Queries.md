@@ -13,7 +13,7 @@ sbs map -o tsv -s 'SELECT ?qec (SUM(?qc_contrib) AS ?qc) {} GROUP BY ?qec ORDER 
 
 With [SANSA](https://github.com/SANSA-Stack/SANSA-Stack); experimental feature; embedded spark variant (i.e. without spark-submit)
 ```bash
-sansa-trig-query -o txt -q query.rq dataset.trig
+sansa-trig-query.sh -o txt -q query.rq dataset.trig
 ```
 
 ```sparql
