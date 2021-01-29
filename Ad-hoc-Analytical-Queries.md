@@ -17,6 +17,7 @@ sansa-trig-query -o txt -q query.rq dataset.trig
 ```
 
 ```sparql
+# query.rq
 SELECT ?qec (SUM(?qc_contrib) AS ?qc) {} GROUP BY ?qec ORDER BY ?qec
   SERVICE <rdd:perPartition> {
    { SELECT ?g (COUNT(?qe) AS ?qec) (1 as ?qc_contrib) {
