@@ -20,7 +20,7 @@ sansa-trig-query.sh -o tsv -q query.rq dataset.trig
 # query.rq
 SELECT ?qec (SUM(?qc_contrib) AS ?qc) {
   SERVICE <rdd:perPartition> {
-   { SELECT ?g (COUNT(?qe) AS ?qec) (1 as ?qc_contrib) {
+   { SELECT (COUNT(?qe) AS ?qec) (1 as ?qc_contrib) {
      GRAPH ?g { ?s <http://lsq.aksw.org/vocab#hasRemoteExec> ?qe }
    } GROUP BY ?g }
   }
