@@ -22,6 +22,7 @@ GROUP BY ?qec ORDER BY ?qec
 
 
 With [rdf processing toolkit](https://github.com/SmartDataAnalytics/RdfProcessingToolkit)
+Not suitable for large data but faster for working on small samples (e.g. `ngs head -n 1000`) where results can be computed in a few seconds such that the spark overhead is higher
 
 ```bash
 ngs head -n 1000 genage-lsq2.trig.bz2 |\
