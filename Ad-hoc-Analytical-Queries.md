@@ -3,15 +3,7 @@
 
 "The observation of 10 query executions has been made for 5 unique queries"
 
-With [rdf processing toolkit](https://github.com/SmartDataAnalytics/RdfProcessingToolkit)
-
-```bash
-ngs head -n 1000 genage-lsq2.trig.bz2 |\
-ngs map -s 'SELECT (COUNT(?qe) AS ?qec) (1 as ?qc_contrib) { ?s <http://lsq.aksw.org/vocab#hasRemoteExec> ?qe }' |\
-sbs map -o tsv -s 'SELECT ?qec (SUM(?qc_contrib) AS ?qc) {} GROUP BY ?qec ORDER BY ?qec'
-```
-
-With [SANSA](https://github.com/SANSA-Stack/SANSA-Stack); experimental feature; embedded spark variant (i.e. without spark-submit)
+With [SANSA](https://github.com/SANSA-Stack/SANSA-Stack) (local) cli tool: blazing fast but somewhat experimental (local means without spark-submit)
 ```bash
 sansa trig -o tsv --rq query.rq dataset.trig
 ```
@@ -27,6 +19,16 @@ SELECT ?qec (SUM(?qc_contrib) AS ?qc) {
 }
 GROUP BY ?qec ORDER BY ?qec
 ```
+
+
+With [rdf processing toolkit](https://github.com/SmartDataAnalytics/RdfProcessingToolkit)
+
+```bash
+ngs head -n 1000 genage-lsq2.trig.bz2 |\
+ngs map -s 'SELECT (COUNT(?qe) AS ?qec) (1 as ?qc_contrib) { ?s <http://lsq.aksw.org/vocab#hasRemoteExec> ?qe }' |\
+sbs map -o tsv -s 'SELECT ?qec (SUM(?qc_contrib) AS ?qc) {} GROUP BY ?qec ORDER BY ?qec'
+```
+
  
 * User agent to number of queries
 ```bash
