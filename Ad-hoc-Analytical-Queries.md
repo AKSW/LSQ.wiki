@@ -3,6 +3,18 @@
 
 "The observation of 10 query executions has been made for 5 unique queries"
 
+Plain SPARQL
+```sparql
+# query.rq
+SELECT ?qec (SUM(?qc_contrib) AS ?qc) {
+ { SELECT (COUNT(?qe) AS ?qec) (1 as ?qc_contrib) {
+   GRAPH ?g { ?s <http://lsq.aksw.org/vocab#hasRemoteExec> ?qe }
+ } GROUP BY ?g }
+}
+GROUP BY ?qec ORDER BY ?qec
+```
+
+
 With [SANSA](https://github.com/SANSA-Stack/SANSA-Stack) (local) cli tool: blazing fast but somewhat experimental (local means without spark-submit)
 ```bash
 sansa trig -o tsv --rq query.rq dataset.trig
