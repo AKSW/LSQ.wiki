@@ -16,7 +16,7 @@ Benchmarking evaluates queries by executing them against a given SPARQL endpoint
 
 ## Useful Queries over LSQ datasets
 
-Some of the useful queries which can be executed over LSQ datasets are available [here] (https://docs.google.com/spreadsheets/d/1jndGJ2qicN2WworS3Q_4FAjM_QOEUGlWiPPX4hkRoNE/edit?usp=sharing) 
+Some of the useful queries which can be executed over LSQ datasets are available [here](https://docs.google.com/spreadsheets/d/1jndGJ2qicN2WworS3Q_4FAjM_QOEUGlWiPPX4hkRoNE/edit?usp=sharing) 
 
 ## Understanding LSQ
 
