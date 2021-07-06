@@ -14,6 +14,10 @@ Benchmarking evaluates queries by executing them against a given SPARQL endpoint
 * [RDFization](RDFization) of query logs
 * [Benchmarking](Benchmarking) documents how to create and run benchmarks
 
+## Useful Queries over LSQ datasets
+
+Some of the useful queries which can be executed over LSQ datasets are available (here) https://docs.google.com/spreadsheets/d/1jndGJ2qicN2WworS3Q_4FAjM_QOEUGlWiPPX4hkRoNE/edit?usp=sharing 
+
 ## Understanding LSQ
 
 * [Data Model](Data-Model) of LSQ for capturing SPARQL queries, their constituents and benchmark executions
