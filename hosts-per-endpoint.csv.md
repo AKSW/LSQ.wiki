@@ -1,4 +1,3 @@
-```csv
 "g","endpoint","hostCount"
 "http://lsq.aksw.org/homologene","https://bio2rdf.org/sparql",897
 "http://lsq.aksw.org/sidr","https://cu.sider.bio2rdf.org/sparql",55
@@ -27,4 +26,3 @@
 "http://lsq.aksw.org/sabiork","https://cu.sabiork.bio2rdf.org/sparql",51
 "http://lsq.aksw.org/swdf","http://data.semanticweb.org/sparql",921
 "http://lsq.aksw.org/pharmgkb","https://cu.pharmgkb.bio2rdf.org/sparql",63
-```
